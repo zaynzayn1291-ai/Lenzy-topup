@@ -1,0 +1,447 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LENZY TOPUP</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: #090711;
+
+  color: white;
+
+}
+
+header {
+
+  padding: 22px 16px;
+
+  text-align: center;
+
+  background: #120b22;
+
+  border-bottom: 1px solid #822cff;
+
+}
+
+.logo {
+
+  font-size: 30px;
+
+  font-weight: 900;
+
+  color: #b66cff;
+
+  letter-spacing: 2px;
+
+  text-shadow: 0 0 15px #8b2cff;
+
+}
+
+header p { color: #c8b5e8; font-size: 12px; }
+
+.hero {
+
+  text-align: center;
+
+  padding: 35px 15px;
+
+  background: radial-gradient(circle, #35105c, #090711 75%);
+
+}
+
+.hero h1 { font-size: 30px; margin: 5px; }
+
+.hero span { color: #bd7aff; }
+
+.hero p { color: #c4b4d9; }
+
+main { max-width: 650px; margin: auto; padding: 16px; }
+
+h2 { color: #c18aff; }
+
+.grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 12px;
+
+}
+
+.package {
+
+  background: #171023;
+
+  border: 1px solid #522b79;
+
+  border-radius: 13px;
+
+  padding: 18px 8px;
+
+  text-align: center;
+
+  cursor: pointer;
+
+}
+
+.package.selected {
+
+  border: 2px solid #b66cff;
+
+  background: #29143d;
+
+  box-shadow: 0 0 15px #802cff66;
+
+}
+
+.gem { font-size: 27px; }
+
+.package strong { display: block; margin: 8px 0; }
+
+.price { color: #c28aff; font-weight: bold; }
+
+form {
+
+  background: #171023;
+
+  border: 1px solid #522b79;
+
+  border-radius: 15px;
+
+  padding: 18px;
+
+  margin-top: 15px;
+
+}
+
+label { display: block; margin: 14px 0 6px; color: #d9c6f2; }
+
+input, select {
+
+  width: 100%;
+
+  padding: 13px;
+
+  border-radius: 8px;
+
+  border: 1px solid #64418b;
+
+  background: #0d0915;
+
+  color: white;
+
+  font-size: 16px;
+
+}
+
+button {
+
+  width: 100%;
+
+  border: none;
+
+  padding: 15px;
+
+  margin-top: 18px;
+
+  border-radius: 9px;
+
+  background: linear-gradient(90deg,#7628d8,#bd64ff);
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+}
+
+.note {
+
+  color: #bcaaca;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 25px;
+
+  color: #9d8aaf;
+
+  font-size: 12px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">💎 LENZY TOPUP</div>
+
+  <p>YOUR DIAMOND STORE</p>
+
+</header>
+
+<section class="hero">
+
+  <h1>LEVEL UP YOUR <span>GAME</span></h1>
+
+  <p>Choose your diamonds. Place your order.</p>
+
+</section>
+
+<main>
+
+  <h2>💎 Diamond Packages</h2>
+
+  <div class="grid" id="packages"></div>
+
+  <form id="orderForm">
+
+    <h2>🛒 Your Order</h2>
+
+    <label>Selected package</label>
+
+    <input id="selectedPackage" readonly placeholder="Choose a package above">
+
+    <label>Player ID</label>
+
+    <input id="playerId" required inputmode="numeric"
+
+      placeholder="Enter your MLBB Player ID">
+
+    <label>Server ID</label>
+
+    <input id="serverId" required inputmode="numeric"
+
+      placeholder="Enter your Server ID">
+
+    <label>Payment method</label>
+
+    <select id="payment">
+
+      <option>KHQR / ABA</option>
+
+      <option>Wing</option>
+
+    </select>
+
+    <label>Customer name or nickname</label>
+
+    <input id="customer" required placeholder="Enter your name">
+
+    <p class="note">
+
+      Please double-check your Player ID and Server ID.
+
+      Never provide your game password or login code.
+
+    </p>
+
+    <button type="submit">PLACE MANUAL ORDER →</button>
+
+    <p class="note" id="result"></p>
+
+  </form>
+
+  <section>
+
+    <h2>💳 Payment Information</h2>
+
+    <p>Payment options: KHQR / ABA and Wing.</p>
+
+    <p class="note">
+
+      Payment instructions and verified payment details
+
+      will be provided by the store owner after order review.
+
+      Do not send money to unverified accounts.
+
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+
+  © 2026 LENZY TOPUP<br>
+
+  Independent fan-made top-up storefront.
+
+  Not affiliated with Moonton.
+
+</footer>
+
+<script>
+
+const SHOP_WHATSAPP = "855XXXXXXXXX";
+
+// Demo prices: edit these after checking your supplier.
+
+const products = [
+
+  {name:"11 Diamonds", price:"$0.30"},
+
+  {name:"22 Diamonds", price:"$0.60"},
+
+  {name:"56 Diamonds", price:"$1.40"},
+
+  {name:"86 Diamonds", price:"$2.10"},
+
+  {name:"172 Diamonds", price:"$4.10"},
+
+  {name:"257 Diamonds", price:"$6.10"},
+
+  {name:"344 Diamonds", price:"$8.10"},
+
+  {name:"Weekly Pass", price:"$2.00"}
+
+];
+
+let selected = null;
+
+const container = document.getElementById("packages");
+
+products.forEach((product, index) => {
+
+  const card = document.createElement("div");
+
+  card.className = "package";
+
+  card.innerHTML = `
+
+    <div class="gem">💎</div>
+
+    <strong>${product.name}</strong>
+
+    <div class="price">${product.price}</div>
+
+  `;
+
+  card.addEventListener("click", () => {
+
+    document.querySelectorAll(".package").forEach(
+
+      item => item.classList.remove("selected")
+
+    );
+
+    card.classList.add("selected");
+
+    selected = product;
+
+    document.getElementById("selectedPackage").value =
+
+      product.name + " - " + product.price;
+
+  });
+
+  container.appendChild(card);
+
+});
+
+document.getElementById("orderForm").addEventListener("submit", e => {
+
+  e.preventDefault();
+
+  if (!selected) {
+
+    alert("Please select a diamond package first!");
+
+    return;
+
+  }
+
+  const id = document.getElementById("playerId").value.trim();
+
+  const server = document.getElementById("serverId").value.trim();
+
+  const customer = document.getElementById("customer").value.trim();
+
+  const payment = document.getElementById("payment").value;
+
+  if (!/^\d+$/.test(id) || !/^\d+$/.test(server)) {
+
+    alert("Please enter numeric Player ID and Server ID.");
+
+    return;
+
+  }
+
+  const message =
+
+    "LENZY TOPUP ORDER\n" +
+
+    "Customer: " + customer + "\n" +
+
+    "Package: " + selected.name + "\n" +
+
+    "Price: " + selected.price + "\n" +
+
+    "Player ID: " + id + "\n" +
+
+    "Server ID: " + server + "\n" +
+
+    "Payment: " + payment + "\n" +
+
+    "Please confirm my order.";
+
+  if (SHOP_WHATSAPP === "855XXXXXXXXX") {
+
+    document.getElementById("result").textContent =
+
+      "Demo order created. Store owner must configure WhatsApp first.";
+
+    alert(message);
+
+    return;
+
+  }
+
+  window.open(
+
+    "https://wa.me/" + SHOP_WHATSAPP + "?text=" +
+
+    encodeURIComponent(message), "_blank"
+
+  );
+
+});
+
+</script>
+
+</body>
+
+</html>
